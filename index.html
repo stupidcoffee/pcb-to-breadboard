@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB to Breadboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>pcb to breadboard</h1>
+  <p>Load a KiCad netlist and get a step-by-step breadboard build guide.</p>
+</header>
+
+<main>
+  <aside class="side">
+    <div class="tiles">
+      <label class="tile blue" for="file"><span class="big">Open</span><span>KiCad netlist (.net)</span></label>
+      <input type="file" id="file" accept=".net,.txt" hidden>
+      <button class="tile green" id="sample"><span class="big">Try</span><span>555 blinker demo</span></button>
+    </div>
+    <p class="hint">or drop a <code>.net</code> file anywhere on the page.<br>
+      In KiCad: <em>Schematic Editor → File → Export → Netlist…</em></p>
+
+    <div id="status"></div>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+
+  <section class="stage">
+    <div id="empty" class="empty">
+      <h2>no circuit loaded</h2>
+      <p>Open a netlist or try the demo to see your breadboard layout.</p>
+    </div>
+
+    <div id="app" hidden>
+      <div class="controls">
+        <button id="prev" class="btn">◀ Back</button>
+        <button id="next" class="btn accent">Next ▶</button>
+        <label class="chk"><input type="checkbox" id="showAll"> show everything</label>
+        <label class="sel">highlight net
+          <select id="net"><option value="">none</option></select>
+        </label>
+        <span class="spacer"></span>
+        <button id="zoomOut" class="btn sq" title="Zoom out">−</button>
+        <button id="zoomIn" class="btn sq" title="Zoom in">+</button>
+      </div>
+
+      <div id="info" class="info"></div>
+      <div id="board" class="board"></div>
+
+      <h2>synth panel</h2>
+      <div class="budget-top">
+        <label class="sel">panel name <input id="panelTitle" type="text" maxlength="30"></label>
+        <label class="sel">style
+          <select id="panelTheme"><option value="dark">black panel</option><option value="light">white (saves ink)</option></select>
+        </label>
+        <button id="printPanel" class="btn accent">Print A4 panel</button>
+      </div>
+      <div id="panelMsg"></div>
+      <div id="panelLabels" class="panel-labels"></div>
+      <div id="panelPreview" class="panel-preview"></div>
+      <p class="hint">A paper faceplate that lies on top of the breadboard. In the print dialog choose A4 and scale 100% (“Actual size”). Dashed shapes are cut out so knobs, switches, LEDs, jacks and chips come through. Keep jumper wires flat so the paper can rest on them.</p>
+
+      <h2>parts list</h2>
+      <table id="bom" class="bom"></table>
+
+      <h2>budget</h2>
+      <div class="budget-top">
+        <div class="stat total"><b id="total">$0.00</b><span>estimated total</span></div>
+        <label class="sel">my budget $ <input id="limit" type="number" min="0" step="1" placeholder="optional"></label>
+        <label class="sel">spare cheap parts % <input id="spare" type="number" min="0" max="200" step="5" value="10"></label>
+        <button id="csv" class="btn">Download CSV</button>
+      </div>
+      <div id="limitMsg"></div>
+      <table id="budgetTable" class="bom"></table>
+      <p class="hint">Prices are rough hobby-shop estimates in USD, not live quotes. Edit any unit price, or use “search” to check a real distributor. Spare % only applies to cheap parts (≤ $0.50 each).</p>
+    </div>
+  </section>
+</main>
+
+<div id="printArea"></div>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

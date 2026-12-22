@@ -1,0 +1,10 @@
+{
+  "name": "pcb-to-breadboard",
+  "version": "0.1.0",
+  "description": "Turn a KiCad netlist into a step-by-step breadboard build guide",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  }
+}
